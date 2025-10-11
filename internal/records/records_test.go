@@ -62,12 +62,12 @@ func TestGenerateRecords(t *testing.T) {
 
 		have := GenerateRecords(startIndex, fc)
 		want := Records{
-			{plateNumberSets[0], time.Saturday},
-			{plateNumberSets[1], time.Monday},
-			{plateNumberSets[2], time.Tuesday},
-			{plateNumberSets[3], time.Wednesday},
-			{plateNumberSets[4], time.Thursday},
-			{plateNumberSets[0], time.Friday},
+			{plateNumberSets[1], time.Saturday},
+			{plateNumberSets[2], time.Monday},
+			{plateNumberSets[3], time.Tuesday},
+			{plateNumberSets[4], time.Wednesday},
+			{plateNumberSets[0], time.Thursday},
+			{plateNumberSets[1], time.Friday},
 		}
 
 		assertRecords(t, have, want)

@@ -56,7 +56,7 @@ var PlateNumberSetOptions = []huh.Option[int]{
 }
 
 func GenerateRecords(
-	startIndex int,
+	currentPlatesIndex int,
 	c Clock,
 ) Records {
 	if len(plateNumberSets) == 0 {
@@ -66,7 +66,7 @@ func GenerateRecords(
 	date := calcStartDate(c.Now())
 	records := Records{}
 	for i := range recordCount {
-		plateSetIndex := (startIndex + i) % len(plateNumberSets)
+		plateSetIndex := (currentPlatesIndex + 1 + i) % len(plateNumberSets)
 		date = getRecordDate(date)
 		records[i] = Record{
 			plateNumberSets[plateSetIndex],
